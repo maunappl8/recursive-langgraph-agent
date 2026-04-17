@@ -1,0 +1,53 @@
+{
+  "name": "recursive-langgraph-agent",
+  "version": "1.0.0",
+  "description": "Recursive LangGraph.js agent for arbitrarily large documents (chunk → process → merge)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node ./node_modules/typescript/bin/tsc",
+    "dev": "tsx src/cli/dev.ts",
+    "repl": "tsx src/cli/repl.ts",
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "node ./node_modules/vitest/vitest.mjs",
+    "test:large": "node ./node_modules/vitest/vitest.mjs run tests/large-doc.test.ts",
+    "test:checkpoints": "node ./node_modules/vitest/vitest.mjs run tests/checkpoints.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "langgraph",
+    "langchain",
+    "recursive",
+    "chunking",
+    "llm",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.1.40",
+    "@langchain/langgraph": "^1.2.9",
+    "@langchain/openai": "^1.4.4",
+    "commander": "^13.1.0",
+    "dotenv": "^16.5.0",
+    "gpt-tokenizer": "^2.9.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "@types/pdf-parse": "^1.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
